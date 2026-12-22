@@ -34,7 +34,8 @@ dependencies = [
     "uvicorn[standard] (>=0.44.0,<0.45.0)",
     "sqlalchemy (>=2.0.49,<3.0.0)",
     "rank-bm25 (>=0.2.2,<0.3.0)",
-    "fastembed (>=0.8.0,<0.9.0)"
+    "fastembed (>=0.8.0,<0.9.0)",
+    "torch (>=2.10.0,<2.11.0)"
 ]
 
 [project.optional-dependencies]
@@ -47,6 +48,17 @@ dev = [
 
 [tool.poetry]
 package-mode = false
+
+# Backend containers never get a GPU (see docker/docker-compose.yml: only the
+# `ollama` service has a devices: block), so pull torch from the CPU-only index.
+# The default PyPI wheel drags in ~3.5 GB of nvidia-*-cu12 CUDA libraries.
+[[tool.poetry.source]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+[tool.poetry.dependencies]
+torch = { source = "pytorch-cpu" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
