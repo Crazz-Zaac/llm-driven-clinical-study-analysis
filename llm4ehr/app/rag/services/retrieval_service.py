@@ -24,7 +24,7 @@ class RetrievalService:
     def __init__(
         self,
         max_chunks_per_article: int = 5,
-        candidate_chunks_per_query: int = 200,
+        candidate_chunks_per_query: int = 500, # 200,
         reranked_chunk_limit: int = 50,
     ):
         self.embedder = TextEmbedder(show_progress=False)
@@ -41,7 +41,7 @@ class RetrievalService:
         self.candidate_chunks_per_query = candidate_chunks_per_query
         self.reranked_chunk_limit = reranked_chunk_limit
         self.max_chunks_per_relevant_article = 5
-        self.max_chunks_per_all_papers_article = 2
+        self.max_chunks_per_all_papers_article = 5 #2
 
     # this function is specifically used to clean up the section headers from the
     # combined text of the retrieved documents to prepare context for LLM evaluation
